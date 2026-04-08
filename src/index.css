@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+
+  --color-primary-50: #f0f7fb;
+  --color-primary-100: #BDD8E9;
+  --color-primary-200: #a2cbe3;
+  --color-primary-300: #7BBDE8;
+  --color-primary-400: #6EA2B3;
+  --color-primary-500: #4E8EA2;
+  --color-primary-600: #49769F;
+  --color-primary-700: #0A4174;
+  --color-primary-800: #052c56;
+  --color-primary-900: #001D39;
+
+  --color-accent-400: #7BBDE8;
+  --color-accent-500: #4E8EA2;
+  --color-accent-600: #0A4174;
+
+  --color-surface-50: #f8fafc;
+  --color-surface-100: #f1f5f9;
+  --color-surface-200: #e2e8f0;
+  --color-surface-300: #cbd5e1;
+  --color-surface-400: #94a3b8;
+  --color-surface-500: #64748b;
+  --color-surface-600: #475569;
+  --color-surface-700: #334155;
+  --color-surface-800: #1e293b;
+  --color-surface-900: #0f172a;
+  --color-surface-950: #020617;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-300);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-surface-400);
+}
+
+/* Smooth page transitions */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: linear-gradient(135deg, #f0f7fb 0%, #bdd8e9 50%, #e0f2fe 100%);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Calendar spiral hole animation */
+@keyframes spiralPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Page flip animation */
+@keyframes flipIn {
+  from {
+    opacity: 0;
+    transform: rotateX(-10deg) translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotateX(0deg) translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rangePulse {
+
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.animate-flip-in {
+  animation: flipIn 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes bounceSlow {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-bounce-slow {
+  animation: bounceSlow 3s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease both;
+}
+
+/* Calendar cell stagger */
+.day-cell {
+  animation: slideUp 0.3s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+/* Range highlight glow */
+.range-glow {
+  position: relative;
+}
+
+.range-glow::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--color-primary-400), var(--color-accent-400));
+  opacity: 0.15;
+  z-index: -1;
+  animation: rangePulse 2s ease-in-out infinite;
+}
+
+/* Spiral binding dots */
+.spiral-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #94a3b8, #cbd5e1);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2), 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Note line animation */
+@keyframes drawLine {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+.note-line {
+  background: repeating-linear-gradient(transparent,
+      transparent 31px,
+      #e2e8f0 31px,
+      #e2e8f0 32px);
+}
